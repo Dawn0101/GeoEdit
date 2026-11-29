@@ -278,3 +278,28 @@ def set_call(state: _State, *, src_ctx=None, mask=None, scad=None, alpha=0.0, mg
     state.mga = float(mga)
     state.edit_idx = tuple(edit_idx)
     state.active = bool(mask is not None and (scad or mga))
+
+
+def mean_std_mask(energy: torch.Tensor, k: float = 0.5) -> torch.Tensor:
+    """Hyper-parameter-free plateau: ``[mean(E), mean(E) + k*std(E)]`` instead of two quantiles."""
+    mu = energy.mean()
+    sd = energy.std()
+    hi = mu + float(k) * sd
+    return ((energy - mu) / (hi - mu + 1e-8)).clamp(0.0, 1.0)
+
+
+def mask_from_spec(energy: torch.Tensor, spec: dict) -> torch.Tensor:
+    """Build a plateau mask from a config dict: ``{q_lo, q_hi}`` or ``{mean_std}``."""
+    if spec is None:
+        return plateau_mask(energy, 0.40, 0.65)
+    if "mean_std" in spec:
+        return mean_std_mask(energy, float(spec["mean_std"]))
+    return plateau_mask(energy, float(spec["q_lo"]), float(spec["q_hi"]))
+
+
+def mask_iou(mask: torch.Tensor, gt: torch.Tensor) -> float:
+    """IoU between ``M > 0.5`` and the ground-truth edit mask (both 64x64 bool)."""
+    m = (mask > 0.5).cpu()
+    g = (gt > 0.5).cpu()
+    union = (m | g).sum().clamp_min(1)
+    return float((m & g).sum().float() / union.float())

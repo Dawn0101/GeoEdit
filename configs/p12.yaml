@@ -1,0 +1,24 @@
+# P12 预注册：平顶掩码 (q_low, q_high) 系统消融，固定 SCAD-A α=1.0、单次门控、严格 5 NFE
+n_images: 200
+nfe: 5
+t_h: 0.9
+t_l: 0.75
+t_c: 0.3
+chord_w: 0.1429
+mask_sigma: 2.0
+scad_alpha: 1.0
+
+variants:
+  - {name: q40_65,  mask: {q_lo: 0.40, q_hi: 0.65}}
+  - {name: q50_70,  mask: {q_lo: 0.50, q_hi: 0.70}}
+  - {name: q55_70,  mask: {q_lo: 0.55, q_hi: 0.70}}
+  - {name: q55_75,  mask: {q_lo: 0.55, q_hi: 0.75}}
+  - {name: q60_75,  mask: {q_lo: 0.60, q_hi: 0.75}}
+  - {name: q60_80,  mask: {q_lo: 0.60, q_hi: 0.80}}
+  - {name: q65_85,  mask: {q_lo: 0.65, q_hi: 0.85}}
+  - {name: mean_std_05, mask: {mean_std: 0.5}}
+  - {name: mean_std_10, mask: {mean_std: 1.0}}
+
+report:
+  mask_metrics: [mask_area, mask_iou, mask_in, mask_out]
+  edit_metrics: [psnr_unedit, lpips_unedit, struct_dist, clip_target_edit]

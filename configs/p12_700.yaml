@@ -1,0 +1,15 @@
+# P12 全量 700 图：掩码消融的帕累托前沿（固定 SCAD-A α=1.0、单次门控、5 NFE）
+n_images: 700
+nfe: 5
+t_h: 0.9
+t_l: 0.75
+t_c: 0.3
+chord_w: 0.1429
+mask_sigma: 2.0
+scad_alpha: 1.0
+
+variants:
+  - {name: q40_65,      mask: {q_lo: 0.40, q_hi: 0.65}}   # 参照（与 P11 的 scadA_a1 同配置）
+  - {name: q60_75,      mask: {q_lo: 0.60, q_hi: 0.75}}
+  - {name: mean_std_05, mask: {mean_std: 0.5}}            # 零超参、性价比最高
+  - {name: mean_std_10, mask: {mean_std: 1.0}}            # 归一化拐点最好
