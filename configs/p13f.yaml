@@ -1,0 +1,18 @@
+# P13f：phi 掩码 + 死区 + 小 k，冲 PSNR≥23.5 & CLIP-E≥23.1
+n_images: 200
+nfe: 5
+t_h: 0.9
+t_l: 0.75
+t_c: 0.3
+chord_w: 0.1429
+mask_sigma: 2.0
+scad_alpha: 1.0
+mask_in:  {q_lo: 0.40, q_hi: 0.65}
+adapt:    {rho0: 0.35, a_rho: 5.0, e0: 0.68, rho_min: 0.25, rho_max: 1.0, width: 0.20}
+joint:    {lambda_phi: 1.0, beta_lap: 0.5}
+
+variants:
+  - {name: phi_k010_dz10, mask_out: fixed, use_phi: true, deadzone: 0.10, k: 0.10}
+  - {name: phi_k010_dz20, mask_out: fixed, use_phi: true, deadzone: 0.20, k: 0.10}
+  - {name: phi_k02_dz10,  mask_out: fixed, use_phi: true, deadzone: 0.10, k: 0.20}
+  - {name: phi_k02_dz15,  mask_out: fixed, use_phi: true, deadzone: 0.15, k: 0.20}

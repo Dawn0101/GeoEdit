@@ -1,0 +1,20 @@
+# P13d：注意力掩码 + 死区（缩面积）+ 小 k
+n_images: 200
+nfe: 5
+t_h: 0.9
+t_l: 0.75
+t_c: 0.3
+chord_w: 0.1429
+mask_sigma: 2.0
+scad_alpha: 1.0
+mask_in:  {q_lo: 0.40, q_hi: 0.65}
+adapt:    {rho0: 0.35, a_rho: 5.0, e0: 0.68, rho_min: 0.25, rho_max: 1.0, width: 0.20}
+joint:    {lambda_phi: 1.0, beta_lap: 0.5}
+
+variants:
+  - {name: phi_k02,          mask_out: fixed, use_phi: true, k: 0.2}
+  - {name: phi_k03,          mask_out: fixed, use_phi: true, k: 0.3}
+  - {name: phi_dead20_k05,   mask_out: fixed, use_phi: true, deadzone: 0.20, k: 0.5}
+  - {name: phi_dead35_k05,   mask_out: fixed, use_phi: true, deadzone: 0.35, k: 0.5}
+  - {name: phi_dead20_k10,   mask_out: fixed, use_phi: true, deadzone: 0.20, k: 1.0}
+  - {name: phi_dead35_k10,   mask_out: fixed, use_phi: true, deadzone: 0.35, k: 1.0}

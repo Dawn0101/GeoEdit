@@ -1,0 +1,24 @@
+# P13 预注册：层内宽掩码 + 输出自适应掩码；注意力融合掩码；核心目标吸引
+# 固定：SCAD-A α=1.0、严格 5 NFE、官方 pipeline_chord.py 底座、seed=42
+n_images: 200
+nfe: 5
+t_h: 0.9
+t_l: 0.75
+t_c: 0.3
+chord_w: 0.1429
+mask_sigma: 2.0
+scad_alpha: 1.0
+
+mask_in:  {q_lo: 0.40, q_hi: 0.65}          # 层内固定宽平顶（保住 in=0.69 的深层推力）
+adapt:    {rho0: 0.35, a_rho: 5.0, e0: 0.68, rho_min: 0.25, rho_max: 1.0, width: 0.20}
+joint:    {lambda_phi: 1.0, beta_lap: 0.5}
+
+variants:
+  - {name: base_q40_65,           mask_out: fixed, joint: false, k: 0.0}
+  - {name: adapt_e,               mask_out: adapt_e, joint: false, k: 0.0}
+  - {name: joint,                 mask_out: joint,  joint: true,  k: 0.0}
+  - {name: coreA_k03,             mask_out: fixed, joint: false, k: 0.3}
+  - {name: coreA_k05,             mask_out: fixed, joint: false, k: 0.5}
+  - {name: coreA_k10,             mask_out: fixed, joint: false, k: 1.0}
+  - {name: joint_coreA_k05,       mask_out: joint,  joint: true,  k: 0.5}
+  - {name: adapt_joint_coreA_k05, mask_out: adapt,  joint: true,  k: 0.5}

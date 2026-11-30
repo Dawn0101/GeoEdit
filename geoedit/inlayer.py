@@ -234,6 +234,11 @@ class SpatialAttnProcessor2_0:
             idx = torch.tensor(list(st.edit_idx), device=logits.device, dtype=torch.long)
             logits[:, :, idx] = logits[:, :, idx] + bias.to(logits.dtype)
         probs = torch.softmax(logits, dim=-1).to(q.dtype)
+        if st.capture2 and st.edit_idx:
+            g = int(round(hw ** 0.5))
+            cols = probs[:, :, list(st.edit_idx)].mean(dim=(0, 2)).reshape(1, 1, g, g)
+            st.acc2.append(F.interpolate(cols.float(), size=(64, 64), mode="bilinear",
+                                         align_corners=False)[0, 0].clone())
         out = torch.bmm(probs, v_t)
 
         if st.scad and st.src_ctx is not None:
@@ -303,3 +308,26 @@ def mask_iou(mask: torch.Tensor, gt: torch.Tensor) -> float:
     g = (gt > 0.5).cpu()
     union = (m | g).sum().clamp_min(1)
     return float((m & g).sum().float() / union.float())
+
+
+def participation_ratio(energy: torch.Tensor) -> float:
+    """``e = (sum E)^2 / (N sum E^2)`` in (0, 1]: 1 = uniform, 1/N = a single pixel."""
+    v = energy.flatten().double()
+    return float(v.sum() ** 2 / (v.numel() * (v ** 2).sum() + 1e-8))
+
+
+def adaptive_rho(e: float, rho0: float, a_rho: float, e0: float,
+                 rho_min: float, rho_max: float) -> float:
+    """Map the participation ratio to the retained area of the output mask."""
+    return float(min(rho_max, max(rho_min, rho0 + a_rho * (e - e0))))
+
+
+def plateau_at_area(energy: torch.Tensor, rho: float, width: float = 0.20) -> torch.Tensor:
+    """Plateau mask whose ``M > 0.5`` area is approximately ``rho``.
+
+    With ``lo = 1-rho-width/2`` and ``hi = 1-rho+width/2`` the ramp is centred on the
+    ``1-rho`` quantile, so half the ramp is above 0.5 -> area ~ rho.
+    """
+    hi = float(min(0.999, 1.0 - rho + width / 2.0))
+    lo = float(max(0.0, 1.0 - rho - width / 2.0))
+    return plateau_mask(energy, lo, hi)
