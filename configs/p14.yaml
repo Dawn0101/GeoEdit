@@ -1,0 +1,29 @@
+# P14 预注册：UNet 外部 vs 内部三处位置的空间 CFG 正面消融（200 图，严格 5 次前向）
+n_images: 200
+nfe: 5
+t_h: 0.9
+t_l: 0.75
+t_c: 0.3
+chord_w: 0.1429
+mask: {sigma: 2.0, q_lo: 0.40, q_hi: 0.65}
+
+variants:
+  # --- 外部对照 ---
+  - {name: base_plain,      kind: plain,          group: "outside"}
+  - {name: ext_lam13,       kind: external_lambda, lam: 1.3, group: "outside"}
+  - {name: ext_lam16,       kind: external_lambda, lam: 1.6, group: "outside"}
+  - {name: ext_lam20,       kind: external_lambda, lam: 2.0, group: "outside"}
+  - {name: ext_asym_15tar,  kind: external_asym,  group: "outside"}
+  # --- 内部位置 1：Bottleneck / 解码器主干 ---
+  - {name: mid_cfg_a05,     kind: mid, alpha: 0.5, group: "inside_mid"}
+  - {name: mid_cfg_a10,     kind: mid, alpha: 1.0, group: "inside_mid"}
+  - {name: up_cfg_a10,      kind: up,  alpha: 1.0, group: "inside_up"}
+  # --- 内部位置 2：Skip 跳连 ---
+  - {name: skip_diff_all_a10, kind: skip, alpha: 1.0, scope: all,  group: "inside_skip"}
+  - {name: skip_diff_deep_a10, kind: skip, alpha: 1.0, scope: deep, group: "inside_skip"}
+  - {name: skip_rebal_s10,  kind: skip, rebal: 1.0, scope: all, group: "inside_skip"}
+  - {name: skip_rebal_s07,  kind: skip, rebal: 0.7, scope: all, group: "inside_skip"}
+  # --- 内部位置 3：attn2 SCAD 的两种位置 ---
+  - {name: scad_field_only, kind: attn2_scad, scad: field, group: "inside_attn2"}
+  - {name: scad_prox_only,  kind: attn2_scad, scad: prox,  group: "inside_attn2"}
+  - {name: scad_both,       kind: attn2_scad, scad: both,  group: "inside_attn2"}

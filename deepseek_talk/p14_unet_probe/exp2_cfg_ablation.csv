@@ -1,0 +1,16 @@
+group,variant,mask_area,psnr_unedit,lpips_unedit,struct_dist,clip_target_edit
+inside_attn2,scad_both,0.469,22.335,0.096,0.028,22.986
+inside_attn2,scad_field_only,0.469,22.376,0.096,0.027,22.921
+inside_attn2,scad_prox_only,0.464,23.795,0.081,0.021,22.38
+inside_mid,mid_cfg_a05,0.464,23.824,0.081,0.021,22.203
+inside_mid,mid_cfg_a10,0.465,23.801,0.081,0.021,22.184
+inside_skip,skip_diff_all_a10,0.467,22.827,0.091,0.025,22.527
+inside_skip,skip_diff_deep_a10,0.466,22.923,0.09,0.024,22.438
+inside_skip,skip_rebal_s07,0.458,18.275,0.2,0.075,19.735
+inside_skip,skip_rebal_s10,0.462,24.398,0.075,0.019,22.065
+inside_up,up_cfg_a10,0.457,17.651,0.165,0.065,22.037
+outside,base_plain,0.464,23.842,0.081,0.021,22.227
+outside,ext_asym_15tar,0.464,18.642,0.149,0.05,23.575
+outside,ext_lam13,0.464,22.638,0.093,0.027,22.424
+outside,ext_lam16,0.464,21.597,0.106,0.033,22.402
+outside,ext_lam20,0.464,20.436,0.122,0.042,22.362
