@@ -1,0 +1,6 @@
+config,group,alpha,phi,psnr_unedit,lpips_unedit,struct_dist,clip_target_edit,delta_clip,laplacian_var_in
+only_075|all16|a0.0|p0.0|none,all16,0.0,0.0,24.199,0.076,0.02,22.313,2.195,1840.328
+only_075|all16|a1.0|p1.0|none,all16,1.0,1.0,22.592,0.092,0.027,22.735,2.617,1768.754
+only_075|all16|a1.5|p0.0|none,all16,1.5,0.0,21.808,0.101,0.031,22.779,2.66,1739.579
+only_075|all16|a2.0|p0.0|none,all16,2.0,0.0,21.416,0.106,0.033,22.654,2.535,1711.371
+only_075|drop_up23|a1.5|p0.0|none,drop_up23,1.5,0.0,21.909,0.1,0.03,22.775,2.656,1751.095
