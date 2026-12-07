@@ -1,0 +1,10 @@
+method,psnr_unedit,lpips_unedit,struct_dist,clip_target_edit
+arch1 alpha=0.8,23.728,0.082,0.024,22.926
+arch1 alpha=1.0,23.499,0.085,0.025,22.855
+arch2 alpha=0.8,23.993,0.08,0.023,22.86
+arch2 alpha=1.0,23.786,0.082,0.024,22.88
+Official ChordEdit,22.451,0.121,0.03,22.575
+ER-Chord (mu=1),22.467,0.119,0.029,22.455
+BudEdit,25.987,0.062,0.02,22.42
+PreciseEdit (gamma),25.508,0.086,0.021,21.862
+PreciseEdit (gamma=1),22.993,0.117,0.032,22.96
